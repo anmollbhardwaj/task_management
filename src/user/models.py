@@ -6,7 +6,7 @@ class UserModel(Base):
 
     id = Column(Integer, primary_key = True )
     name  = Column(String)
-    username = Column(Stiring, nullable=False)
+    username = Column(String, nullable=False)
     hash_password = Column(String, nullable=False)
     email = Column(String)
     # mobile_number = Column(Integer)
