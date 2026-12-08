@@ -9,6 +9,7 @@ import jwt
 from jwt.exceptions import InvalidTokenError
 
 
+
 password_hash = PasswordHash.recommended()
 
 
@@ -55,7 +56,7 @@ def login_user(body:LoginSchema, db:Session):
 
 
 
-    exp_time = datetime.now() + timedelta(seconds = 30 )
+    exp_time = datetime.now() + timedelta(minutes = settings.EXP_TIME)
 
     print(exp_time)
     token = jwt.encode({"_id":user.id,"exp":exp_time.timestamp()},settings.SECRET_KEY, settings.ALGORITHM)
